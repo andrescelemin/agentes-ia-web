@@ -10,7 +10,7 @@ PAGES = sorted(glob.glob(os.path.join(ROOT, "*.html")))
 
 FORBIDDEN = ["Falabella", "Movistar", "Smart Consulting", "Smart Prompt", "clientes/"]
 TESTIMONIALS = ["Dra. Laura M.", "Carlos R.", "Dra. Natalia G.", "Sebastián P.", "Dra. Andrea C.", "Mauricio T."]
-HOME_REQUIRED = ["$590.000", "$1.890.000", "Radiografía IA", "whatsapp.html", "assets/js/nexo.js", "assets/css/nexo.css"]
+HOME_REQUIRED = ["$590.000", "$1.890.000", "Radiografía IA", 'href="/whatsapp"', "assets/js/nexo.js", "assets/css/nexo.css"]
 WA_REQUIRED = ["Recepción IA", "Agenda IA", "NeXo Pro", "NeXo Growth", "$299.000", "$49.900",
                "$599.000", "$99.900", "$999.000", "$199.900", "$1.599.000", "$399.900"]
 
@@ -45,6 +45,20 @@ def local(ref):
     return not re.match(r"^(https?:|mailto:|tel:|data:|//|javascript:)", ref)
 
 
+def resolve(path, current):
+    """Archivo que sirve una ruta local. Cloudflare Pages sirve /pagina desde pagina.html."""
+    if path == "":
+        return current
+    rel = path.lstrip("/")
+    if rel == "":
+        return "index.html"
+    if os.path.isfile(os.path.join(ROOT, rel)):
+        return rel
+    if os.path.isfile(os.path.join(ROOT, rel + ".html")):
+        return rel + ".html"
+    return None
+
+
 def main():
     errors = []
     parsed = {os.path.basename(p): parse(p) for p in PAGES}
@@ -59,8 +73,11 @@ def main():
                 continue
             path, _, frag = ref.partition("#")
             path = path.split("?")[0]
-            target = name if path == "" else path.lstrip("/")
-            if target and not os.path.exists(os.path.join(ROOT, target)):
+            if path.endswith(".html") and ref in c.links:
+                # Cloudflare Pages redirige /pagina.html a /pagina: enlazar directo a la URL limpia.
+                errors.append(f"{name}: enlace interno con .html '{ref}' (usa la URL limpia)")
+            target = resolve(path, name)
+            if target is None:
                 errors.append(f"{name}: enlace roto '{ref}'")
                 continue
             if frag and target.endswith(".html") and target in parsed:

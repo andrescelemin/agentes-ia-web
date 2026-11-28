@@ -294,7 +294,7 @@
           if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: 'Formulario NeXo IA' });
         }
         form.reset();
-        window.location.href = 'gracias.html?' + new URLSearchParams({ servicio: data.servicio || '', origen: origen }).toString();
+        window.location.href = '/gracias?' + new URLSearchParams({ servicio: data.servicio || '', origen: origen }).toString();
       }).catch(function(){
         showError('No se pudo enviar. Escríbenos por WhatsApp al +57 310 269 1503 y te respondemos por ahí.');
         submit.disabled = false;
@@ -328,7 +328,7 @@
       services: {
         bot: 'Somos una agencia de IA y automatización. Primero entendemos cómo funciona tu empresa con una Radiografía IA; después implementamos por fases lo que de verdad vale la pena: agentes, automatizaciones, integraciones y formación para tu equipo.',
         options: [
-          { label: 'Ver el método', action: 'scroll', target: '#metodo', page: 'index.html#metodo' },
+          { label: 'Ver el método', action: 'scroll', target: '#metodo', page: '/#metodo' },
           { label: '¿Qué es la Radiografía IA?', next: 'radiografia' },
           { label: '⬅ Volver al menú', next: 'root' }
         ]
@@ -344,7 +344,7 @@
       plans: {
         bot: 'Agentes de IA para WhatsApp:\n• Recepción IA — $299.000 + $49.900/mes\n• Agenda IA — $599.000 + $99.900/mes\n• NeXo Pro — $999.000 + $199.900/mes\n• NeXo Growth — $1.599.000 + $399.900/mes',
         options: [
-          { label: 'Ver los planes completos', action: 'scroll', target: '#planes', page: 'whatsapp.html#planes' },
+          { label: 'Ver los planes completos', action: 'scroll', target: '#planes', page: '/whatsapp#planes' },
           { label: 'Quiero que me contacten', action: 'lead' },
           { label: '⬅ Volver al menú', next: 'root' }
         ]
@@ -429,7 +429,7 @@
     function hideInput(){ if (inputRow && inputRow.parentNode) inputRow.parentNode.removeChild(inputRow); inputRow = null; }
     function startLead(){
       leadStep = 'nombre';
-      addMessage('bot', 'Perfecto. Al compartir tus datos aceptas nuestra <a href="privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>. ¿Cómo te llamas?', true);
+      addMessage('bot', 'Perfecto. Al compartir tus datos aceptas nuestra <a href="/privacidad" target="_blank" rel="noopener">Política de Privacidad</a>. ¿Cómo te llamas?', true);
       showInput('Tu nombre');
     }
     function onLeadInput(v){
