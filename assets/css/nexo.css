@@ -85,7 +85,7 @@ h3{font-size:1.35rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;}
 .logo{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0;}
 .logo img{height:36px;width:auto;}
 .nav-links{display:flex;align-items:center;gap:28px;}
-.nav-links a{font-size:.97rem;font-weight:600;text-decoration:none;color:var(--text);}
+.nav-links a{font-size:.97rem;font-weight:600;text-decoration:none;color:var(--text);white-space:nowrap;}
 .nav-links a:not(.btn):hover{color:var(--orange-ink);}
 .nav-links .btn{color:var(--ink);}
 .nav-toggle{display:none;background:none;border:1.5px solid var(--ink);border-radius:999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer;color:var(--ink);}
@@ -395,12 +395,14 @@ h3{font-size:1.35rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;}
   .sectors{grid-template-columns:repeat(2,minmax(0,1fr));}
   .sector:nth-child(3){padding-left:0;border-left:0;}
 }
-@media (max-width:900px){
+@media (max-width:1120px){
   .nav-toggle{display:inline-grid;place-items:center;}
   .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px var(--gutter) 20px;display:none;}
   .nav-links.open{display:flex;}
   .nav-links a{padding:14px 0;border-top:1px solid var(--line);font-size:1.05rem;}
   .nav-links .btn{margin-top:12px;border-top:0;}
+}
+@media (max-width:900px){
   .hero-grid,.split,.offer,.about,.contact{grid-template-columns:minmax(0,1fr);}
   .hero-grid{align-items:start;}
   .price-sheet{position:static;}
