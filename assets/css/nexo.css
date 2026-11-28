@@ -225,7 +225,10 @@ h3{font-size:1.35rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;}
 
 /* Sobre nosotros */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start;}
-.founder{display:flex;gap:18px;align-items:flex-start;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);}
+.founder{display:flex;gap:22px;align-items:flex-start;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);}
+.founder picture{flex-shrink:0;}
+.founder-photo{width:132px;height:165px;object-fit:cover;border-radius:14px;background:var(--line);}
+.founder-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px !important;}
 .founder-avatar{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--font-display);font-size:1.4rem;flex-shrink:0;}
 .founder p{margin:0;color:var(--text-2);}
 .founder strong{color:var(--text);display:block;font-size:1.05rem;}
@@ -428,6 +431,8 @@ h3{font-size:1.35rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;}
   .hero-btns .btn{width:100%;}
   .footer-inner{grid-template-columns:minmax(0,1fr);}
   .xray-legend{width:100%;}
+  .founder{flex-direction:column;gap:16px;}
+  .founder-photo{width:112px;height:140px;}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
