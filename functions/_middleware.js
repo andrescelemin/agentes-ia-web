@@ -72,13 +72,18 @@ function htmlToMarkdown(html) {
     .replace(/<style[\s\S]*?<\/style>/gi, "")
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<svg[\s\S]*?<\/svg>/gi, "")
-    .replace(/<noscript[\s\S]*?<\/noscript>/gi, "");
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, "")
+    .replace(/<button[\s\S]*?<\/button>/gi, "")
+    // Separa elementos en línea contiguos (p. ej. etiqueta + nota) antes de convertir.
+    .replace(/<small[^>]*>/gi, " ")
+    .replace(/<\/(span|small|strong|b|em|i|label)>/gi, " ");
 
   body = body
     .replace(/<h1[^>]*>([\s\S]*?)<\/h1>/gi, (_, t) => `\n# ${clean(t)}\n`)
     .replace(/<h2[^>]*>([\s\S]*?)<\/h2>/gi, (_, t) => `\n## ${clean(t)}\n`)
     .replace(/<h3[^>]*>([\s\S]*?)<\/h3>/gi, (_, t) => `\n### ${clean(t)}\n`)
     .replace(/<h4[^>]*>([\s\S]*?)<\/h4>/gi, (_, t) => `\n#### ${clean(t)}\n`)
+    .replace(/<summary[^>]*>([\s\S]*?)<\/summary>/gi, (_, t) => `\n### ${clean(t)}\n`)
     .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_, t) => `- ${clean(t)}\n`)
     .replace(/<a\s+[^>]*href=["']([^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, text) => {
       const label = clean(text);
@@ -92,7 +97,7 @@ function htmlToMarkdown(html) {
   body = decodeEntities(body);
   body = body
     .split("\n")
-    .map((line) => line.trim())
+    .map((line) => line.replace(/[ \t]{2,}/g, " ").replace(/ ([,.;:!?)])/g, "$1").trim())
     .join("\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim();

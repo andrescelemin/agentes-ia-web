@@ -15,3 +15,20 @@ Contacto: WhatsApp +57 310 269 1503 · nexo.ia.latam@gmail.com
 - [Política de reembolsos](https://www.nexoiasolutions.com/politica-de-reembolsos.html)
 - [Términos y condiciones](https://www.nexoiasolutions.com/terminos-y-condiciones.html)
 - [Aviso legal](https://www.nexoiasolutions.com/aviso-legal.html)
+
+## Preguntas frecuentes
+
+- ¿Qué hace una agencia de IA como NeXo IA? Ayuda a una empresa a usar inteligencia artificial y automatización donde de verdad le sirve: primero un diagnóstico de procesos (Radiografía IA) y después implementación por fases de agentes, automatizaciones e integraciones, más formación del equipo.
+- ¿Cuánto cuesta empezar con IA en una pyme? Con la Radiografía IA, desde $590.000 COP por área ($1.890.000 COP las cuatro áreas), o con un agente de IA para WhatsApp, desde $299.000 COP de implementación más $49.900 COP al mes.
+- ¿Qué pasa si después no se implementa con NeXo IA? Nada: la hoja de ruta es del cliente y puede ejecutarla con su equipo o con otro proveedor.
+- ¿Cuánto cuesta implementar? Depende de la hoja de ruta. Se cotiza por fases antes de empezar y se paga con una mensualidad sin permanencia.
+- ¿Trabajan fuera de Colombia? Sí, en remoto con empresas de Latinoamérica y Estados Unidos, en español e inglés.
+
+## Casos
+
+- M&F Ingeniería en Personas (consultoría organizacional, Lima, Perú): sistema comercial con IA con captura de contactos por WhatsApp, agente comercial con aprobación humana, CRM con puntuación de oportunidades, seguimientos, agenda con Google Calendar y Meet, y monitoreo de errores.
+- Perfect Dent (clínica odontológica, Pucallpa, Perú): asistente de citas por WhatsApp conectado a Google Calendar, con traspaso al personal.
+
+## Fundador
+
+Andrés Celemín, consultor en IA y automatización. LinkedIn: https://www.linkedin.com/in/evergreen-latam/ · YouTube: https://www.youtube.com/@nexo-ia-latam

@@ -67,12 +67,15 @@ def main():
                 if frag not in parsed[target][0].ids:
                     errors.append(f"{name}: ancla inexistente '{ref}'")
     _, home = parsed["index.html"]
-    for s in TESTIMONIALS + HOME_REQUIRED:
+    for s in HOME_REQUIRED:
         if s not in home:
             errors.append(f"index.html: falta '{s}'")
+    for s in TESTIMONIALS:
+        if s in home:
+            errors.append(f"index.html: no debería tener el testimonio '{s}'")
     if "whatsapp.html" in parsed:
         _, wa = parsed["whatsapp.html"]
-        for s in WA_REQUIRED:
+        for s in WA_REQUIRED + TESTIMONIALS:
             if s not in wa:
                 errors.append(f"whatsapp.html: falta '{s}'")
     else:
