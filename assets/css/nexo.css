@@ -37,7 +37,7 @@ h1,h2,h3,h4{
   font-family:var(--font-display);font-weight:560;margin:0;color:inherit;
   font-variation-settings:"SOFT" 50,"WONK" 0;letter-spacing:-.018em;
 }
-h1{font-size:clamp(2.6rem, 6.4vw, 5.1rem);line-height:1.02;letter-spacing:-.028em;}
+h1{font-size:clamp(2.5rem, 5.4vw, 4.4rem);line-height:1.03;letter-spacing:-.026em;}
 h2{font-size:clamp(2rem, 4.2vw, 3.2rem);line-height:1.08;}
 h3{font-size:1.35rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px;}
@@ -82,7 +82,7 @@ h3{font-size:1.35rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;}
 .navbar.scrolled{border-bottom-color:var(--line);}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px;}
 .logo{display:inline-flex;align-items:center;text-decoration:none;flex-shrink:0;}
-.logo img{height:34px;width:auto;}
+.logo img{height:36px;width:auto;}
 .nav-links{display:flex;align-items:center;gap:28px;}
 .nav-links a{font-size:.97rem;font-weight:600;text-decoration:none;color:var(--text);}
 .nav-links a:not(.btn):hover{color:var(--orange-ink);}
@@ -91,8 +91,8 @@ h3{font-size:1.35rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;}
 
 /* Hero */
 .hero{padding:clamp(48px, 7vw, 88px) 0 clamp(56px, 8vw, 96px);}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:end;margin-bottom:clamp(40px,6vw,64px);}
-.hero h1{max-width:13ch;}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:end;margin-bottom:clamp(40px,6vw,64px);}
+.hero h1{max-width:15ch;}
 .hero-side p{font-size:1.16rem;color:var(--text-2);margin-bottom:28px;}
 .hero-btns{display:flex;flex-wrap:wrap;gap:12px;}
 .hero-note{margin-top:18px;font-size:.92rem;color:var(--text-2);}
@@ -216,7 +216,8 @@ h3{font-size:1.35rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;}
 
 /* Sectores */
 .sectors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);}
-.sector{padding:28px 24px 28px 0;border-bottom:1px solid var(--line);}
+.sector{display:flex;flex-direction:column;align-items:flex-start;padding:28px 24px 28px 0;border-bottom:1px solid var(--line);}
+.sector .text-link{margin-top:auto;}
 .sector + .sector{padding-left:24px;border-left:1px solid var(--line);}
 .sector h3{margin-bottom:8px;}
 .sector p{color:var(--text-2);font-size:.97rem;}
