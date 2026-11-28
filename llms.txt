@@ -1,10 +1,16 @@
 # NeXo IA
 
-NeXo IA automatiza la atención de WhatsApp para negocios, consultorios y profesionales en Colombia. Responde consultas 24/7, captura clientes, agenda citas y hace seguimiento automático, evitando que mensajes de WhatsApp se pierdan sin respuesta. Planes desde $299.000 COP.
+NeXo IA es una agencia de IA y automatización para pymes en Colombia, Latinoamérica y Estados Unidos. Antes de automatizar, entiende cómo funciona la empresa: su oferta de entrada es la Radiografía IA, un diagnóstico que mapea procesos por área (Marketing, Ventas, Operación y Administración), detecta oportunidades de IA y automatización, revisa riesgos y entrega una hoja de ruta por fases. Cuesta $590.000 COP por área o $1.890.000 COP la empresa completa, y se abona al 100% si se contrata la implementación en los 30 días siguientes.
+
+Después ofrece implementación por fases con mensualidad sin permanencia, formación de equipos y dirección de IA externa. También implementa soluciones listas: agentes de IA para WhatsApp (desde $299.000 COP + $49.900/mes), automatizaciones e integraciones, webs comerciales y videos publicitarios con IA.
+
+Contacto: WhatsApp +57 310 269 1503 · nexo.ia.latam@gmail.com
 
 ## Páginas clave
 
 - [Inicio](https://www.nexoiasolutions.com/)
+- [Agentes de IA para WhatsApp y planes](https://www.nexoiasolutions.com/whatsapp.html)
+- [Solución para consultorios](https://consultorios.nexoiasolutions.com/)
 - [Política de servicio](https://www.nexoiasolutions.com/politica-de-servicio.html)
 - [Política de reembolsos](https://www.nexoiasolutions.com/politica-de-reembolsos.html)
 - [Términos y condiciones](https://www.nexoiasolutions.com/terminos-y-condiciones.html)

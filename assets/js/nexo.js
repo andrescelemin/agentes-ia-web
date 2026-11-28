@@ -251,7 +251,7 @@
         nombre: val('nombre'),
         email: val('email'),
         telefono: val('telefono'),
-        servicio: val('servicio'),
+        servicio: val('servicio') || (diag ? 'Radiografía IA' : ''),
         mensaje: mensaje,
         acepta_privacidad: !!(form.elements.acepta_privacidad && form.elements.acepta_privacidad.checked),
         origen: 'web-agentes-ia',

@@ -86,23 +86,45 @@ const PLANS = [
   },
 ];
 
+const RADIOGRAFIA = {
+  id: "radiografia-ia",
+  name: "Radiografía IA",
+  description:
+    "Diagnóstico de la empresa en cuatro pasos: mapear procesos (BPMN), detectar oportunidades de IA y automatización, " +
+    "blindar riesgos (datos, accesos, errores de la IA) y entregar una hoja de ruta por fases.",
+  price_per_area_cop: 590000,
+  price_full_company_cop: 1890000,
+  areas: ["Marketing", "Ventas", "Operación", "Administración"],
+  credit_policy: "Se abona al 100% si se contrata la implementación con NeXo IA en los 30 días siguientes a la entrega.",
+};
+
 const SERVICES_SUMMARY =
-  "NeXo IA automatiza la atención de WhatsApp para negocios, consultorios y profesionales en Colombia. " +
-  "El agente de IA responde consultas 24/7, captura datos de clientes potenciales, puede agendar citas " +
-  "(según el plan) y hacer seguimiento automático a conversaciones que quedaron sin avanzar. Está pensado " +
-  "para negocios que pierden oportunidades porque no pueden responder WhatsApp a tiempo.";
+  "NeXo IA es una agencia de IA y automatización para pymes en Colombia, Latinoamérica y Estados Unidos. " +
+  "Empieza con la Radiografía IA, un diagnóstico de procesos que termina en una hoja de ruta por fases. Después ofrece " +
+  "implementación por fases con mensualidad sin permanencia, formación de equipos y dirección de IA externa. " +
+  "También implementa soluciones listas, como agentes de IA para WhatsApp (planes desde $299.000 COP + $49.900/mes), " +
+  "automatizaciones e integraciones, webs comerciales y videos publicitarios con IA.";
+
+const OTHER_SERVICES = [
+  "Implementación por fases (mensualidad sin permanencia, cotizada según la hoja de ruta)",
+  "Formación de equipos",
+  "Dirección de IA externa",
+  "Automatizaciones e integraciones",
+  "Webs comerciales",
+  "Videos publicitarios con IA (NeXo IA Studio)",
+];
 
 const TOOLS = [
   {
     name: "get_services",
     description:
-      "Describe qué problema resuelve NeXo IA y qué hace su producto (agentes de IA para WhatsApp). Úsalo cuando alguien pregunte qué es NeXo IA o qué hace.",
+      "Describe qué hace NeXo IA (agencia de IA y automatización): Radiografía IA, implementación por fases, formación, dirección de IA externa y agentes de WhatsApp. Úsalo cuando alguien pregunte qué es NeXo IA o qué hace.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
     name: "get_pricing",
     description:
-      "Devuelve los planes y precios actuales de NeXo IA (implementación + mensualidad en COP), con lo que incluye cada uno. Úsalo cuando pregunten precio, planes o costo.",
+      "Devuelve los precios publicados de NeXo IA en COP: la Radiografía IA (por área y empresa completa) y los planes de agentes de WhatsApp (implementación + mensualidad). Úsalo cuando pregunten precio, planes o costo.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -114,8 +136,8 @@ const TOOLS = [
       properties: {
         plan_id: {
           type: "string",
-          description: "Uno de: recepcion-ia, agenda-ia, nexo-pro, nexo-growth. Omitir para una consulta general.",
-          enum: PLANS.map((p) => p.id),
+          description: "Uno de: radiografia-ia, recepcion-ia, agenda-ia, nexo-pro, nexo-growth. Omitir para una consulta general.",
+          enum: [RADIOGRAFIA.id, ...PLANS.map((p) => p.id)],
         },
         message: {
           type: "string",
@@ -141,13 +163,19 @@ function toolContent(data) {
 
 function handleToolCall(name, args) {
   if (name === "get_services") {
-    return toolContent({ summary: SERVICES_SUMMARY, plans_available: PLANS.map((p) => p.id) });
+    return toolContent({
+      summary: SERVICES_SUMMARY,
+      entry_offer: RADIOGRAFIA,
+      other_services: OTHER_SERVICES,
+      whatsapp_plans_available: PLANS.map((p) => p.id),
+    });
   }
 
   if (name === "get_pricing") {
     return toolContent({
       currency: "COP",
-      plans: PLANS.map(({ id, name, audience, setup_price_cop, monthly_price_cop, includes }) => ({
+      radiografia_ia: RADIOGRAFIA,
+      whatsapp_plans: PLANS.map(({ id, name, audience, setup_price_cop, monthly_price_cop, includes }) => ({
         id,
         name,
         audience,
@@ -155,19 +183,22 @@ function handleToolCall(name, args) {
         monthly_price_cop,
         includes,
       })),
-      note: "Los precios publicados corresponden al alcance estándar de cada plan. Integraciones o desarrollos adicionales se cotizan por separado.",
+      note: "Los precios de WhatsApp corresponden al alcance estándar de cada plan; integraciones o desarrollos adicionales se cotizan por separado. La implementación por fases se cotiza según la hoja de ruta de la Radiografía.",
     });
   }
 
   if (name === "start_conversation") {
     const planId = args && args.plan_id;
     const plan = PLANS.find((p) => p.id === planId);
-    const defaultMessage = plan
-      ? `Hola, quiero empezar con ${plan.name}`
-      : "Hola, quiero saber más sobre NeXo IA";
+    const isRadiografia = planId === RADIOGRAFIA.id;
+    const defaultMessage = isRadiografia
+      ? "Hola, quiero agendar una Radiografía IA para mi empresa."
+      : plan
+        ? `Hola, quiero empezar con ${plan.name}`
+        : "Hola, quiero saber más sobre NeXo IA";
     const message = (args && args.message) || defaultMessage;
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    return toolContent({ whatsapp_url: url, plan: plan ? plan.name : null });
+    return toolContent({ whatsapp_url: url, plan: isRadiografia ? RADIOGRAFIA.name : plan ? plan.name : null });
   }
 
   throw new Error(`Unknown tool: ${name}`);
@@ -179,7 +210,7 @@ async function handleRpc(body) {
   if (method === "initialize") {
     return jsonRpcResult(id, {
       protocolVersion: "2025-06-18",
-      serverInfo: { name: "nexo-ia-mcp", version: "1.0.0" },
+      serverInfo: { name: "nexo-ia-mcp", version: "1.1.0" },
       capabilities: { tools: {} },
     });
   }

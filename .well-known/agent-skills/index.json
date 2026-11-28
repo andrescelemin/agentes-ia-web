@@ -4,9 +4,9 @@
     {
       "name": "nexo-ia-consulta",
       "type": "skill-md",
-      "description": "Consulta servicios, planes de precios y genera contacto por WhatsApp para NeXo IA (agentes de IA para WhatsApp en Colombia). Usa el servidor MCP en /mcp.",
+      "description": "Consulta servicios, precios (Radiografía IA y agentes de WhatsApp) y genera contacto por WhatsApp para NeXo IA, agencia de IA y automatización. Usa el servidor MCP en /mcp.",
       "url": "/.well-known/agent-skills/nexo-ia-consulta/SKILL.md",
-      "digest": "sha256:36f0231bf9f447b3a57405cfe8503e60b0f668756250e6896ca5be57e93c54c5"
+      "digest": "sha256:a36bf10403840d9fe9de857a13ec439d5ad1b1155fed44919eee389e12b1e6b4"
     }
   ]
 }

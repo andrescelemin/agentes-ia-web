@@ -1,9 +1,9 @@
 {
   "serverInfo": {
     "name": "nexo-ia-mcp",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
-  "description": "Consulta servicios, precios y forma de contacto de NeXo IA (agentes de IA para WhatsApp en Colombia).",
+  "description": "Consulta servicios, precios y forma de contacto de NeXo IA, agencia de IA y automatización (Radiografía IA y agentes de WhatsApp).",
   "url": "https://www.nexoiasolutions.com/mcp",
   "transport": {
     "type": "streamable-http"

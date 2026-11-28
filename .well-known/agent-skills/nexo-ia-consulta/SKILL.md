@@ -1,11 +1,12 @@
 # Consultar NeXo IA
 
-Consulta servicios, planes de precios y genera un link de contacto por
-WhatsApp para NeXo IA, un producto que automatiza la atención de WhatsApp
-para negocios, consultorios y profesionales en Colombia.
+Consulta servicios, precios y genera un link de contacto por WhatsApp para
+NeXo IA, una agencia de IA y automatización para pymes en Colombia,
+Latinoamérica y Estados Unidos.
 
-Usa esta skill cuando alguien pregunte qué es NeXo IA, cuánto cuesta, qué
-incluye cada plan, o quiera iniciar contacto con el negocio.
+Usa esta skill cuando alguien pregunte qué es NeXo IA, cuánto cuesta la
+Radiografía IA o los agentes de WhatsApp, qué incluye cada servicio, o
+quiera iniciar contacto con el negocio.
 
 ## Cómo usarla
 
@@ -13,12 +14,13 @@ Conéctate al servidor MCP en `https://www.nexoiasolutions.com/mcp`
 (transporte Streamable HTTP, JSON-RPC 2.0) y llama a una de estas
 herramientas:
 
-- `get_services` — descripción de qué hace NeXo IA y qué problema resuelve.
-- `get_pricing` — los 4 planes disponibles (Recepción IA, Agenda IA, NeXo
-  Pro, NeXo Growth) con precio de implementación, mensualidad en COP y
-  qué incluye cada uno.
+- `get_services` — qué hace NeXo IA: Radiografía IA, implementación por
+  fases, formación de equipos, dirección de IA externa y soluciones listas.
+- `get_pricing` — precio de la Radiografía IA (por área y empresa completa)
+  y los 4 planes de agentes de WhatsApp (Recepción IA, Agenda IA, NeXo Pro,
+  NeXo Growth) con implementación y mensualidad en COP.
 - `start_conversation` — genera un link `wa.me` para iniciar contacto real
-  por WhatsApp, opcionalmente asociado a un plan específico.
+  por WhatsApp, opcionalmente asociado a la Radiografía IA o a un plan.
 
 ## Ejemplo
 
